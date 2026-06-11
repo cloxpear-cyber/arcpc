@@ -1,0 +1,175 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Компоненты</span> <span>›</span> <span>Процессор</span></div>
+    <h1>Центральный процессор (CPU)</h1>
+    <p class="subtitle">«Мозг» компьютера. Извлекает команды из памяти, декодирует их и выполняет. Содержит десятки миллиардов транзисторов на чипе размером с почтовую марку.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Из чего состоит процессор</h2>
+    <p>Процессор — это интегральная схема, которая физически содержит несколько ключевых блоков. Несмотря на то что в современных CPU миллиарды транзисторов организованы в очень сложные структуры, в основе по-прежнему лежат идеи фон Неймана 1945 года.</p>
+
+    <div class="diagram-block">
+      <div class="diagram-title">Внутреннее устройство CPU</div>
+      <div class="arch-container">
+        <div class="arch-row">
+          <div class="arch-box">
+            <div class="box-icon">🎛</div>
+            <div class="box-label">УУ (CU)</div>
+            <div class="box-desc">Управление: Fetch, Decode</div>
+          </div>
+          <div class="arch-box green">
+            <div class="box-icon">➕</div>
+            <div class="box-label">АЛУ (ALU)</div>
+            <div class="box-desc">Арифметика и логика</div>
+          </div>
+          <div class="arch-box amber">
+            <div class="box-icon">📋</div>
+            <div class="box-label">Регистры</div>
+            <div class="box-desc">PC, IR, GPR, флаги</div>
+          </div>
+          <div class="arch-box pink">
+            <div class="box-icon">📦</div>
+            <div class="box-label">Кэш L1/L2/L3</div>
+            <div class="box-desc">Сверхбыстрая память</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Устройство управления (УУ, Control Unit)</h3>
+    <p>Управляет работой всех остальных блоков. Извлекает следующую команду из памяти по адресу <code>PC</code>, декодирует её — определяет код операции и операнды, затем посылает управляющие сигналы на АЛУ, регистры и шину данных. По сути — «дирижёр» процессора.</p>
+
+    <h3>Арифметико-логическое устройство (АЛУ, ALU)</h3>
+    <p>Выполняет арифметические операции (<code>+, −, ×, ÷</code>) и логические (<code>AND, OR, NOT, XOR</code>) над целыми числами. Результат помещается в регистр-аккумулятор (<code>ACC</code>) или в один из общих регистров. В современных CPU есть отдельные FPU (для чисел с плавающей запятой), SIMD-блоки (AVX, NEON) и матричные ускорители (AMX, для ИИ).</p>
+
+    <h3>Регистры</h3>
+    <p>Сверхбыстрые ячейки памяти внутри ядра CPU. Доступ за <strong>один такт</strong> (~0.2 нс при 5 ГГц). Размер обычно 1 «слово» — 32 или 64 бита.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Регистр</th><th>Полное название</th><th>Назначение</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">PC (IP)</td><td>Program Counter / Instruction Pointer</td><td>Адрес <em>следующей</em> команды для исполнения</td></tr>
+        <tr><td class="mono">IR</td><td>Instruction Register</td><td>Текущая исполняемая команда</td></tr>
+        <tr><td class="mono">ACC</td><td>Accumulator</td><td>Аккумулятор результата (классическая архитектура)</td></tr>
+        <tr><td class="mono">SP</td><td>Stack Pointer</td><td>Указатель вершины стека</td></tr>
+        <tr><td class="mono">BP</td><td>Base Pointer</td><td>База текущего стекового кадра</td></tr>
+        <tr><td class="mono">FLAGS</td><td>Status Register</td><td>Флаги: ZF (ноль), CF (перенос), SF (знак), OF (переполнение)</td></tr>
+        <tr><td class="mono">RAX–R15</td><td>General Purpose Registers (x86-64)</td><td>16 регистров общего назначения по 64 бита</td></tr>
+        <tr><td class="mono">XMM0–15 / YMM / ZMM</td><td>SSE / AVX / AVX-512</td><td>Векторные регистры 128/256/512 бит для SIMD</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Кэш-память</h3>
+    <p>Иерархия сверхбыстрой памяти между регистрами и основной RAM. Подробнее — в разделе <a onclick="route('cache')" style="cursor:pointer">Кэш-память</a>.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Уровень</th><th>Объём (на ядро)</th><th>Задержка</th><th>Тип</th></tr></thead>
+      <tbody>
+        <tr><td><strong>L1</strong></td><td>32–128 КБ</td><td>~1 нс (3–4 такта)</td><td>SRAM, разделена на L1i и L1d</td></tr>
+        <tr><td><strong>L2</strong></td><td>256 КБ – 2 МБ</td><td>~5 нс</td><td>SRAM, общая для команд и данных</td></tr>
+        <tr><td><strong>L3</strong></td><td>8–128 МБ (общая на CPU)</td><td>~15 нс</td><td>SRAM, разделяется между ядрами</td></tr>
+        <tr><td><strong>RAM</strong></td><td>16 ГБ – 192 ГБ</td><td>~100 нс</td><td>DRAM (DDR5)</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Цикл Fetch – Decode – Execute</h2>
+    <p>Это базовый алгоритм работы любого процессора. На каждом такте (или нескольких тактах при сложных операциях) CPU выполняет три действия:</p>
+
+    <h3>1. Fetch — извлечение</h3>
+    <ol>
+      <li>Из <code>PC</code> берётся адрес следующей команды.</li>
+      <li>УУ выставляет этот адрес на шине адреса и сигнал <em>READ</em> на шине управления.</li>
+      <li>Память возвращает по шине данных команду (обычно несколько байт).</li>
+      <li>Команда помещается в <code>IR</code>.</li>
+      <li><code>PC</code> увеличивается на длину команды (для x86-64 — переменная, для ARM — фиксированные 4 байта).</li>
+    </ol>
+
+    <h3>2. Decode — декодирование</h3>
+    <p>Декодер УУ разбирает команду из <code>IR</code> на код операции (<em>opcode</em>) и операнды. Например, команда <code>ADD R3, R1, R2</code> разбирается так: opcode=ADD, dest=R3, src1=R1, src2=R2.</p>
+
+    <h3>3. Execute — исполнение</h3>
+    <p>В зависимости от opcode:</p>
+    <ul>
+      <li>Арифметика/логика — операнды загружаются в АЛУ, результат пишется в регистр.</li>
+      <li>LOAD — данные из памяти загружаются в регистр.</li>
+      <li>STORE — содержимое регистра записывается в память.</li>
+      <li>JMP/JE/JNE — изменяется значение <code>PC</code>.</li>
+      <li>HALT — процессор останавливается до прерывания.</li>
+    </ul>
+
+    <p>Цикл повторяется бесконечно. На частоте 5 ГГц — 5 миллиардов раз в секунду. Подробное пошаговое выполнение можно увидеть в <a onclick="route('simulator')" style="cursor:pointer">симуляторе CPU</a>.</p>
+
+    <h2><span class="h-accent"></span>Конвейер и параллелизм</h2>
+    <p>Если выполнять цикл по очереди, на каждую команду уходит несколько тактов. Это медленно. Современные процессоры используют <strong>конвейер</strong>: пока одна команда декодируется, следующая уже извлекается, а предыдущая исполняется. Идеально — одна команда за такт.</p>
+
+    <p>Дальнейшие шаги ускорения (подробнее в разделе <a onclick="route('pipeline')" style="cursor:pointer">Конвейер</a>):</p>
+    <ul>
+      <li><strong>Суперскалярность</strong> — несколько команд за такт по разным исполнительным блокам.</li>
+      <li><strong>Out-of-Order</strong> — переупорядочивание команд для лучшей загрузки.</li>
+      <li><strong>Спекулятивное исполнение</strong> — выполнение команд «на всякий случай».</li>
+      <li><strong>SMT / Hyper-Threading</strong> — два логических потока на одном ядре.</li>
+      <li><strong>Многоядерность</strong> — несколько физических ядер на одном чипе.</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>Современные процессоры (2026)</h2>
+    <p>В 2026 году рынок десктопных CPU поделён между Intel и AMD. Apple использует свои ARM-чипы для Mac. Серверный рынок дополнительно занимают Ampere (ARM) и AMD EPYC.</p>
+
+    <h3>AMD Ryzen 9000 (Zen 5, 2024)</h3>
+    <ul>
+      <li>Сокет AM5 (LGA 1718)</li>
+      <li>Техпроцесс TSMC 4 нм</li>
+      <li>До 16 ядер / 32 потока (Ryzen 9 9950X)</li>
+      <li>Частоты до 5.7 ГГц (boost)</li>
+      <li>L3-кэш до 64 МБ (до 128 МБ с 3D V-Cache в моделях X3D)</li>
+      <li>Поддержка DDR5-5600 (с EXPO до 8000+)</li>
+      <li>PCIe 5.0 × 24 линии</li>
+    </ul>
+
+    <h3>Intel Core Ultra (Arrow Lake, 14-е поколение)</h3>
+    <ul>
+      <li>Сокет LGA1851 (новое поколение) и LGA1700 (текущее)</li>
+      <li>Техпроцесс Intel 3 / TSMC N3B</li>
+      <li>Гибридная архитектура: P-cores (производительные) + E-cores (энергоэффективные)</li>
+      <li>До 24 ядер (8P+16E) у i9-14900K</li>
+      <li>Поддержка DDR5-6400, PCIe 5.0</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>Каталог процессоров · DNS, апрель 2026</h2>
+    <table class="styled-table">
+      <thead><tr><th>Модель</th><th>Ядра / потоки</th><th>Частота</th><th>TDP</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Intel Core i3-14100F</td><td>4 / 8</td><td>3.5–4.7 ГГц</td><td>110 Вт</td><td class="mono">11 999 ₽</td></tr>
+        <tr><td>Intel Core i5-14400F</td><td>10 (6P+4E) / 16</td><td>2.5–4.7 ГГц</td><td>148 Вт</td><td class="mono">15 699 ₽</td></tr>
+        <tr><td>AMD Ryzen 5 9600X</td><td>6 / 12</td><td>3.9–5.4 ГГц</td><td>65 Вт</td><td class="mono">18 799 ₽</td></tr>
+        <tr><td>Intel Core i5-14600K</td><td>14 (6P+8E) / 20</td><td>3.5–5.3 ГГц</td><td>181 Вт</td><td class="mono">22 299 ₽</td></tr>
+        <tr><td>AMD Ryzen 7 9700X</td><td>8 / 16</td><td>3.8–5.5 ГГц</td><td>65 Вт</td><td class="mono">26 299 ₽</td></tr>
+        <tr><td>AMD Ryzen 7 7800X3D</td><td>8 / 16 + 96 МБ V-Cache</td><td>4.2–5.0 ГГц</td><td>120 Вт</td><td class="mono">36 299 ₽</td></tr>
+        <tr><td>Intel Core i7-14700K</td><td>20 (8P+12E) / 28</td><td>3.4–5.6 ГГц</td><td>253 Вт</td><td class="mono">36 999 ₽</td></tr>
+        <tr><td>AMD Ryzen 9 9950X</td><td>16 / 32</td><td>4.3–5.7 ГГц</td><td>170 Вт</td><td class="mono">46 299 ₽</td></tr>
+        <tr><td>AMD Ryzen 7 9800X3D</td><td>8 / 16 + 96 МБ V-Cache</td><td>4.7–5.2 ГГц</td><td>120 Вт</td><td class="mono">53 299 ₽</td></tr>
+        <tr><td>AMD Ryzen 9 9950X3D</td><td>16 / 32 + 128 МБ V-Cache</td><td>4.3–5.7 ГГц</td><td>170 Вт</td><td class="mono">78 999 ₽</td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Цены: DNS, апрель 2026 года. На момент покупки могут отличаться.</div>
+
+    <h2><span class="h-accent"></span>Что значат буквы в названии</h2>
+    <table class="styled-table">
+      <thead><tr><th>Суффикс</th><th>Расшифровка</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td><strong>K</strong> (Intel)</td><td>Разблокированный множитель — можно разгонять</td><td>i5-14600<strong>K</strong></td></tr>
+        <tr><td><strong>F</strong> (Intel)</td><td>Без встроенной графики (нужна дискретная видеокарта)</td><td>i5-14400<strong>F</strong></td></tr>
+        <tr><td><strong>KF</strong> (Intel)</td><td>Разгоняемый, без графики</td><td>i7-14700<strong>KF</strong></td></tr>
+        <tr><td><strong>X</strong> (AMD)</td><td>Высокочастотная версия (повышенный TDP)</td><td>Ryzen 9 9950<strong>X</strong></td></tr>
+        <tr><td><strong>X3D</strong> (AMD)</td><td>С увеличенным L3 благодаря 3D V-Cache</td><td>Ryzen 7 9800<strong>X3D</strong></td></tr>
+        <tr><td><strong>G</strong> (AMD)</td><td>С мощным интегрированным GPU (APU)</td><td>Ryzen 7 8700<strong>G</strong></td></tr>
+        <tr><td><strong>U/H</strong> (мобильные)</td><td>U = ультранизкое потребление, H = высокая производительность</td><td>i7-1370<strong>P</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box green">
+      <div class="info-icon">🎮</div>
+      <div class="info-text"><span class="info-title">Что выбрать в 2026</span>Для офиса/учёбы — i3-14100F или Ryzen 5 7500F. Для универсала — Ryzen 5 9600X или i5-14600K. Для игр — Ryzen 7 7800X3D или 9800X3D (3D V-Cache даёт огромный прирост FPS). Для рабочей станции — Ryzen 9 9950X. Готовые сборки см. в разделе <a onclick="route('prebuilds')" style="cursor:pointer">Готовые сборки</a>.</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Компоненты</span> <span>›</span> <span>Память</span></div>
+    <h1>Оперативная память (RAM)</h1>
+    <p class="subtitle">Энергозависимое хранилище, в котором живут запущенные программы и обрабатываемые данные. Намного быстрее SSD, но в тысячи раз медленнее регистров CPU.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Иерархия памяти</h2>
+    <p>В компьютере память выстроена пирамидой: чем выше — тем быстрее, дороже и меньше объём. Чем ниже — тем медленнее, дешевле и больше. ОЗУ (DRAM) находится посередине: достаточно быстрая, чтобы CPU мог с ней работать, и достаточно ёмкая, чтобы в ней поместилась ОС и приложения.</p>
+
+    <div class="diagram-block">
+      <div class="diagram-title">Пирамида памяти (от быстрой к медленной)</div>
+      <div class="arch-container">
+        <div class="arch-row"><div class="arch-box pink" style="min-width:300px"><div class="box-icon">⚡</div><div class="box-label">Регистры CPU</div><div class="box-desc">~0.2 нс · десятки байт</div></div></div>
+        <div class="arch-row"><div class="arch-box" style="min-width:340px"><div class="box-icon">📦</div><div class="box-label">L1 / L2 / L3 кэш</div><div class="box-desc">1–15 нс · 32 КБ – 128 МБ</div></div></div>
+        <div class="arch-row"><div class="arch-box green" style="min-width:380px"><div class="box-icon">💾</div><div class="box-label">ОЗУ (DRAM)</div><div class="box-desc">~100 нс · 16–192 ГБ</div></div></div>
+        <div class="arch-row"><div class="arch-box amber" style="min-width:420px"><div class="box-icon">💿</div><div class="box-label">SSD NVMe</div><div class="box-desc">~20 мкс · 256 ГБ – 8 ТБ</div></div></div>
+        <div class="arch-row"><div class="arch-box" style="min-width:460px;background:rgba(128,128,128,0.1)"><div class="box-icon">🗄</div><div class="box-label">HDD</div><div class="box-desc">~5 мс · 1 ТБ – 24 ТБ</div></div></div>
+      </div>
+    </div>
+
+    <h2><span class="h-accent"></span>SRAM против DRAM</h2>
+    <table class="styled-table">
+      <thead><tr><th>Параметр</th><th>SRAM</th><th>DRAM</th></tr></thead>
+      <tbody>
+        <tr><td>Расшифровка</td><td>Static RAM</td><td>Dynamic RAM</td></tr>
+        <tr><td>Бит хранится</td><td>В триггере (6 транзисторов)</td><td>В конденсаторе (1 тр. + 1 конд.)</td></tr>
+        <tr><td>Регенерация</td><td>Не нужна</td><td>Каждые ~64 мс</td></tr>
+        <tr><td>Скорость</td><td>~1 нс</td><td>~50–100 нс</td></tr>
+        <tr><td>Плотность</td><td>Низкая</td><td>В 6–8 раз выше</td></tr>
+        <tr><td>Цена за бит</td><td>Высокая</td><td>Низкая</td></tr>
+        <tr><td>Применение</td><td>Кэш CPU, регистры</td><td>Основная RAM</td></tr>
+      </tbody>
+    </table>
+
+    <p>SRAM хранит бит в триггере — два инвертора, замкнутых в кольцо. Пока есть питание, бит держится сам без обновления. Но 6 транзисторов на бит — слишком дорого для гигабайтов.</p>
+
+    <p>DRAM хранит бит в крошечном конденсаторе. Если в нём есть заряд — это «1», если нет — «0». Конденсатор на чипе постепенно теряет заряд (за 10–100 мс), поэтому каждые ~64 мс контроллер памяти <em>регенерирует</em> все ячейки — читает и записывает обратно. Это занимает время и снижает доступность памяти.</p>
+
+    <h2><span class="h-accent"></span>Эволюция DDR</h2>
+    <p>DDR (<em>Double Data Rate</em>) — стандарт оперативной памяти, в котором данные передаются на <strong>обоих</strong> фронтах тактового сигнала: и на восходящем, и на нисходящем. Это удваивает эффективную пропускную способность по сравнению с обычной SDR-памятью при той же тактовой частоте.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Стандарт</th><th>Год</th><th>Частота шины</th><th>Эфф. скорость</th><th>Напряжение</th><th>Пропуск.</th></tr></thead>
+      <tbody>
+        <tr><td>DDR1</td><td>2000</td><td>100–200 МГц</td><td>200–400 МТ/с</td><td>2.5 В</td><td>3.2 ГБ/с</td></tr>
+        <tr><td>DDR2</td><td>2003</td><td>200–533 МГц</td><td>400–1066 МТ/с</td><td>1.8 В</td><td>8.5 ГБ/с</td></tr>
+        <tr><td>DDR3</td><td>2007</td><td>400–1066 МГц</td><td>800–2133 МТ/с</td><td>1.5 В</td><td>17 ГБ/с</td></tr>
+        <tr><td>DDR4</td><td>2014</td><td>800–1600 МГц</td><td>1600–3200 МТ/с</td><td>1.2 В</td><td>25.6 ГБ/с</td></tr>
+        <tr><td><strong>DDR5</strong></td><td>2021</td><td>2400–4800 МГц</td><td>4800–8400 МТ/с</td><td>1.1 В</td><td>~67 ГБ/с</td></tr>
+        <tr><td>DDR6</td><td>~2027</td><td>5600–8800 МГц</td><td>11200–17600 МТ/с</td><td>1.0 В</td><td>~140 ГБ/с</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <div class="info-icon">🔌</div>
+      <div class="info-text"><span class="info-title">Не путайте поколения</span>Разъёмы DDR3, DDR4 и DDR5 физически несовместимы — у каждого своя позиция «ключа» в слоте. Это сделано специально, чтобы нельзя было воткнуть несовместимый модуль и сжечь плату или память. Также DDR5-память на платформе Intel и AMD внешне одинакова, но AMD использует профиль <strong>EXPO</strong>, а Intel — <strong>XMP</strong>.</div>
+    </div>
+
+    <h2><span class="h-accent"></span>Двухканальный режим</h2>
+    <p>Современные процессоры имеют контроллер памяти, поддерживающий <strong>2 независимых канала</strong> (на десктопе). Если установлены 2 одинаковые планки в правильные слоты (обычно A2 и B2 — второй и четвёртый от CPU), процессор обращается к ним <em>параллельно</em>, удваивая пропускную способность.</p>
+
+    <ul>
+      <li>1 планка → одноканальный режим (~25 ГБ/с на DDR5-6000)</li>
+      <li>2 планки в правильные слоты → двухканальный (~50 ГБ/с)</li>
+      <li>Серверные CPU (Threadripper, Xeon, EPYC) поддерживают 4–12 каналов</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>Тайминги памяти</h2>
+    <p>Помимо частоты, важны <em>тайминги</em> — задержки в тактах между командами контроллера и ответом памяти. Записываются как 4 числа, например <strong>CL30-36-36-76</strong>:</p>
+
+    <ul>
+      <li><strong>CL (CAS Latency)</strong> — задержка между запросом и появлением данных. Главное число.</li>
+      <li><strong>tRCD</strong> — задержка между активацией строки и чтением столбца.</li>
+      <li><strong>tRP</strong> — время предзаряда строки.</li>
+      <li><strong>tRAS</strong> — минимальное время активной строки.</li>
+    </ul>
+
+    <p>Реальная задержка в наносекундах = <code>(CL × 2000) / (DDR-скорость)</code>. Например, DDR5-6000 CL30 → (30 × 2000) / 6000 = <strong>10 нс</strong>. Память с более низким CL быстрее, но дороже.</p>
+
+    <h2><span class="h-accent"></span>EXPO и XMP</h2>
+    <p>Стандартные («JEDEC») профили DDR5 — обычно DDR5-4800 или DDR5-5600 — гарантированно работают на любой плате. Однако реально память может работать гораздо быстрее, для этого нужно активировать профиль заводского разгона:</p>
+    <ul>
+      <li><strong>XMP</strong> (Intel Extreme Memory Profile) — для платформы Intel</li>
+      <li><strong>EXPO</strong> (AMD EXtended Profiles for Overclocking) — для AMD</li>
+    </ul>
+    <p>В BIOS/UEFI достаточно включить нужный профиль одной галочкой. Без этого память DDR5-6400 будет работать на 4800 МТ/с — то есть медленнее, чем способна.</p>
+
+    <h2><span class="h-accent"></span>Каталог ОЗУ · DNS, апрель 2026</h2>
+    <table class="styled-table">
+      <thead><tr><th>Модель</th><th>Объём</th><th>Скорость</th><th>Тайминги</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Kingston Fury Beast</td><td>16 ГБ (2×8)</td><td>DDR5-5600</td><td>CL36</td><td class="mono">4 999 ₽</td></tr>
+        <tr><td>Kingston Fury Beast</td><td>32 ГБ (2×16)</td><td>DDR5-5600</td><td>CL36</td><td class="mono">8 999 ₽</td></tr>
+        <tr><td>Patriot Viper Venom</td><td>32 ГБ (2×16)</td><td>DDR5-6000</td><td>CL30, EXPO</td><td class="mono">9 999 ₽</td></tr>
+        <tr><td>G.Skill Trident Z5 RGB</td><td>32 ГБ (2×16)</td><td>DDR5-6400</td><td>CL32, RGB</td><td class="mono">13 499 ₽</td></tr>
+        <tr><td>Corsair Vengeance</td><td>64 ГБ (2×32)</td><td>DDR5-6000</td><td>CL36, EXPO</td><td class="mono">18 999 ₽</td></tr>
+        <tr><td>G.Skill Trident Z5 Royal</td><td>64 ГБ (2×32)</td><td>DDR5-7200</td><td>CL36, hand-binned</td><td class="mono">26 999 ₽</td></tr>
+        <tr><td>Kingston Fury Renegade</td><td>96 ГБ (2×48)</td><td>DDR5-6400</td><td>CL32</td><td class="mono">34 999 ₽</td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Цены: DNS, апрель 2026 года.</div>
+
+    <h2><span class="h-accent"></span>Сколько ОЗУ нужно (2026)</h2>
+    <table class="styled-table">
+      <thead><tr><th>Сценарий</th><th>Минимум</th><th>Комфорт</th><th>С запасом</th></tr></thead>
+      <tbody>
+        <tr><td>Офис, веб</td><td>8 ГБ</td><td>16 ГБ</td><td>32 ГБ</td></tr>
+        <tr><td>Учёба, разработка</td><td>16 ГБ</td><td>32 ГБ</td><td>64 ГБ</td></tr>
+        <tr><td>Игры (1080p–1440p)</td><td>16 ГБ</td><td>32 ГБ</td><td>32 ГБ</td></tr>
+        <tr><td>Игры 4K + стрим</td><td>32 ГБ</td><td>32 ГБ</td><td>64 ГБ</td></tr>
+        <tr><td>3D, видеомонтаж</td><td>32 ГБ</td><td>64 ГБ</td><td>128 ГБ</td></tr>
+        <tr><td>Локальный ИИ (LLM)</td><td>64 ГБ</td><td>128 ГБ</td><td>192+ ГБ</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box amber">
+      <div class="info-icon">⚠️</div>
+      <div class="info-text"><span class="info-title">Совет по покупке</span>Лучше брать <strong>2 планки одинаковой модели в комплекте (kit)</strong>, чем 2 одиночные. Производитель тестирует их на совместную работу. Не докупайте позже третью/четвёртую планку — они часто отказываются работать вместе с уже установленными, особенно на DDR5.</div>
+    </div>
+  </div>
+</div>

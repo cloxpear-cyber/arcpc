@@ -1,0 +1,129 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Компоненты</span> <span>›</span> <span>Материнская плата</span></div>
+    <h1>Материнская плата</h1>
+    <p class="subtitle">Главная печатная плата ПК. Соединяет все компоненты, питает их, обеспечивает обмен данными между CPU, RAM, GPU, накопителями и периферией.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Что находится на плате</h2>
+    <ul>
+      <li><strong>Сокет CPU</strong> — разъём для процессора</li>
+      <li><strong>Слоты DIMM</strong> — для оперативной памяти (обычно 2 или 4)</li>
+      <li><strong>Слоты PCIe</strong> — для видеокарты, NVMe SSD, сетевых карт</li>
+      <li><strong>Слоты M.2</strong> — для NVMe SSD напрямую</li>
+      <li><strong>Разъёмы SATA</strong> — для HDD/SSD/оптических приводов</li>
+      <li><strong>Чипсет</strong> — крупная микросхема под радиатором, координирует ввод-вывод</li>
+      <li><strong>VRM</strong> — модули питания CPU (мосфеты, дроссели, конденсаторы)</li>
+      <li><strong>Разъёмы питания</strong> — 24-pin ATX, 8-pin EPS</li>
+      <li><strong>Задняя панель</strong> — USB, HDMI/DP, RJ-45, аудио</li>
+      <li><strong>Разъёмы вентиляторов</strong> — CPU_FAN, SYS_FAN, AIO_PUMP</li>
+      <li><strong>Front-панель</strong> — Power, Reset, USB-разъёмы корпуса</li>
+      <li><strong>Микросхема BIOS/UEFI</strong> и батарейка CMOS</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>Сокеты — разъёмы для CPU</h2>
+    <p>Сокет — это физический интерфейс между процессором и материнской платой. У Intel и AMD разные стандарты, и они между собой полностью несовместимы.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Сокет</th><th>Производитель</th><th>Поддержка</th><th>Тип</th><th>Контакты</th></tr></thead>
+      <tbody>
+        <tr><td>AM4</td><td>AMD</td><td>Ryzen 1000–5000 (2017–2022)</td><td>PGA</td><td>1331</td></tr>
+        <tr><td><strong>AM5</strong></td><td>AMD</td><td>Ryzen 7000/8000/9000+ (с 2022)</td><td>LGA</td><td>1718</td></tr>
+        <tr><td>LGA 1200</td><td>Intel</td><td>Core 10/11 (2020–2021)</td><td>LGA</td><td>1200</td></tr>
+        <tr><td><strong>LGA 1700</strong></td><td>Intel</td><td>Core 12/13/14 (2021–2024)</td><td>LGA</td><td>1700</td></tr>
+        <tr><td><strong>LGA 1851</strong></td><td>Intel</td><td>Core Ultra (с 2024)</td><td>LGA</td><td>1851</td></tr>
+        <tr><td>sTR5</td><td>AMD</td><td>Threadripper 7000 (HEDT)</td><td>LGA</td><td>4844</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>PGA</strong> (Pin Grid Array) — ножки на процессоре, отверстия в сокете (старый AMD AM4).<br>
+    <strong>LGA</strong> (Land Grid Array) — ножки на сокете, площадки на процессоре (Intel и новый AMD AM5).</p>
+
+    <div class="info-box amber">
+      <div class="info-icon">⚠️</div>
+      <div class="info-text"><span class="info-title">Осторожно с ножками</span>В LGA-сокетах ножки на самой плате — погнул, и плата на свалку. В PGA — гнутся ножки на CPU, тоже плохо. При установке процессора <em>не давите</em> — он должен лечь сам по гравитации. Совмещайте треугольник на углу процессора с треугольником на сокете.</div>
+    </div>
+
+    <h2><span class="h-accent"></span>Чипсеты — иерархия плат</h2>
+    <p>Чипсет — главная микросхема ввода-вывода на плате. Определяет, сколько USB, SATA и PCIe-линий доступно, поддерживается ли разгон, Wi-Fi, USB4. Чипсеты выпускают сами производители процессоров (Intel, AMD).</p>
+
+    <h3>Чипсеты Intel (сокет LGA 1700, 12-14 поколения)</h3>
+    <table class="styled-table">
+      <thead><tr><th>Чипсет</th><th>Уровень</th><th>Разгон CPU</th><th>Разгон RAM</th><th>USB / PCIe</th></tr></thead>
+      <tbody>
+        <tr><td>H610</td><td>Базовый</td><td>—</td><td>—</td><td>До 10 USB / 8 PCIe 3.0</td></tr>
+        <tr><td>B660 / B760</td><td>Средний</td><td>—</td><td>Да</td><td>До 12 USB / 14 PCIe 4.0</td></tr>
+        <tr><td><strong>Z690 / Z790</strong></td><td>Топ</td><td>Да</td><td>Да</td><td>14 USB / 28 PCIe (8 Gen5)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Чипсеты Intel (сокет LGA 1851, Core Ultra)</h3>
+    <table class="styled-table">
+      <thead><tr><th>Чипсет</th><th>Уровень</th><th>Особенности</th></tr></thead>
+      <tbody>
+        <tr><td>H810</td><td>Базовый</td><td>Без разгона</td></tr>
+        <tr><td>B860</td><td>Средний</td><td>Разгон RAM, Thunderbolt 4</td></tr>
+        <tr><td><strong>Z890</strong></td><td>Топ</td><td>Полный разгон, Thunderbolt 5, до DDR5-9600</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Чипсеты AMD (сокет AM5, Ryzen 7000–9000)</h3>
+    <table class="styled-table">
+      <thead><tr><th>Чипсет</th><th>Уровень</th><th>PCIe Gen5</th><th>USB4</th></tr></thead>
+      <tbody>
+        <tr><td>A620</td><td>Базовый</td><td>Только если CPU поддерживает</td><td>—</td></tr>
+        <tr><td>B650</td><td>Средний</td><td>Опционально</td><td>Опционально</td></tr>
+        <tr><td>B650E</td><td>Средний+</td><td>Обязательно (E = Extreme)</td><td>—</td></tr>
+        <tr><td><strong>B850</strong></td><td>Средний+ (2025)</td><td>Да</td><td>Да</td></tr>
+        <tr><td>X670 / X670E</td><td>Топ</td><td>X670E — обязательно</td><td>Да</td></tr>
+        <tr><td><strong>X870 / X870E</strong></td><td>Флагман (2024)</td><td>Да</td><td>Обязательно (2 порта)</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Форм-факторы плат</h2>
+    <p>Размер платы определяет, в какой корпус она поместится и сколько слотов на ней есть.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Форм-фактор</th><th>Размер</th><th>Слотов RAM</th><th>Слотов PCIe</th><th>Применение</th></tr></thead>
+      <tbody>
+        <tr><td>Mini-ITX</td><td>170 × 170 мм</td><td>2</td><td>1</td><td>Компактные ПК, HTPC</td></tr>
+        <tr><td>Micro-ATX (mATX)</td><td>244 × 244 мм</td><td>2–4</td><td>2–3</td><td>Бюджетные сборки</td></tr>
+        <tr><td><strong>ATX</strong></td><td>305 × 244 мм</td><td>4</td><td>4–7</td><td>Стандарт большинства ПК</td></tr>
+        <tr><td>E-ATX (Extended)</td><td>305 × 330 мм</td><td>4–8</td><td>4–7</td><td>Топовые игровые / рабочие станции</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>VRM — питание процессора</h2>
+    <p>VRM (Voltage Regulator Module) — модуль регулировки напряжения. Преобразует 12 В от блока питания в 1.0–1.5 В для CPU. Чем больше «фаз» (мосфетов и дросселей), тем лучше плата справляется с пиковыми нагрузками без перегрева VRM.</p>
+
+    <ul>
+      <li><strong>4–6 фаз</strong> — для младших CPU (i3, Ryzen 5)</li>
+      <li><strong>8–12 фаз</strong> — для среднего сегмента (i5, Ryzen 7)</li>
+      <li><strong>16+ фаз</strong> — для топовых i9, Ryzen 9, особенно при разгоне</li>
+    </ul>
+
+    <p>На дешёвых платах с 4-фазным VRM Ryzen 9 9950X или i9-14900K будут работать с троттлингом — VRM перегреется и снизит частоту CPU. Поэтому к мощному процессору нужна достойная плата.</p>
+
+    <h2><span class="h-accent"></span>Каталог плат · DNS, апрель 2026</h2>
+    <table class="styled-table">
+      <thead><tr><th>Модель</th><th>Сокет</th><th>Чипсет</th><th>Форм-фактор</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>ASUS PRIME B760M-A WiFi</td><td>LGA1700</td><td>B760</td><td>mATX, DDR5, Wi-Fi 6</td><td class="mono">14 999 ₽</td></tr>
+        <tr><td>Gigabyte B650 EAGLE AX</td><td>AM5</td><td>B650</td><td>ATX, DDR5, Wi-Fi 6E</td><td class="mono">15 999 ₽</td></tr>
+        <tr><td>MSI MAG B650 TOMAHAWK</td><td>AM5</td><td>B650</td><td>ATX, DDR5, USB4</td><td class="mono">19 999 ₽</td></tr>
+        <tr><td>MSI MAG Z790 TOMAHAWK</td><td>LGA1700</td><td>Z790</td><td>ATX, 16+1+1 фаз</td><td class="mono">23 999 ₽</td></tr>
+        <tr><td>ASUS ROG STRIX B850-A</td><td>AM5</td><td>B850</td><td>ATX, Wi-Fi 7, USB4</td><td class="mono">28 999 ₽</td></tr>
+        <tr><td>ASUS ROG STRIX X670E-E</td><td>AM5</td><td>X670E</td><td>ATX, DDR5-7600+</td><td class="mono">37 999 ₽</td></tr>
+        <tr><td>Gigabyte X870E AORUS MASTER</td><td>AM5</td><td>X870E</td><td>ATX, USB4 ×2, Wi-Fi 7</td><td class="mono">49 999 ₽</td></tr>
+        <tr><td>ASUS ROG MAXIMUS Z890 HERO</td><td>LGA1851</td><td>Z890</td><td>EATX, DDR5-9600</td><td class="mono">74 999 ₽</td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Цены: DNS, апрель 2026 года.</div>
+
+    <div class="info-box green">
+      <div class="info-icon">💡</div>
+      <div class="info-text"><span class="info-title">Правило выбора платы</span>1) Сокет должен соответствовать процессору. 2) Чипсет — задачам (для разгона i5/i7-K нужен Z-чипсет). 3) Форм-фактор — корпусу. 4) VRM достаточен для CPU. 5) Нужный набор разъёмов (Wi-Fi, USB4, M.2). Не экономьте на плате под топовый CPU — VRM может не выдержать.</div>
+    </div>
+  </div>
+</div>

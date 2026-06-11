@@ -1,0 +1,109 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Компоненты</span> <span>›</span> <span>Шины и I/O</span></div>
+    <h1>Шины и интерфейсы ввода-вывода</h1>
+    <p class="subtitle">Шины — «магистрали данных» компьютера. Соединяют CPU с памятью, видеокартой, накопителями и периферией. Их пропускная способность часто ограничивает общую производительность системы.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Что такое шина</h2>
+    <p><strong>Шина</strong> (bus) — совокупность проводников и протокола, по которым устройства обмениваются информацией. Любая шина концептуально состоит из трёх частей:</p>
+    <ul>
+      <li><strong>Шина адреса</strong> — указывает, к какой ячейке памяти или регистру обращается CPU</li>
+      <li><strong>Шина данных</strong> — собственно передаваемая информация</li>
+      <li><strong>Шина управления</strong> — сигналы READ/WRITE, тактирование, прерывания</li>
+    </ul>
+
+    <p>Разрядность шины адреса определяет максимальный объём адресуемой памяти: 32 бита → 4 ГБ, 64 бита → 16 эксабайт. Разрядность шины данных определяет, сколько бит передаётся за один такт: чем больше — тем выше пропускная способность.</p>
+
+    <h2><span class="h-accent"></span>Эволюция шин в ПК</h2>
+    <table class="styled-table">
+      <thead><tr><th>Шина</th><th>Год</th><th>Скорость</th><th>Применение</th></tr></thead>
+      <tbody>
+        <tr><td>ISA</td><td>1981</td><td>8 МБ/с</td><td>Звуковые, сетевые карты в IBM PC</td></tr>
+        <tr><td>PCI</td><td>1992</td><td>133 МБ/с</td><td>Универсальная, до 2010-х</td></tr>
+        <tr><td>AGP</td><td>1997</td><td>2.1 ГБ/с</td><td>Только для видеокарт</td></tr>
+        <tr><td>PCI Express 1.x</td><td>2003</td><td>250 МБ/с/линию</td><td>Современный стандарт</td></tr>
+        <tr><td>PCIe 2.0</td><td>2007</td><td>500 МБ/с/линию</td><td>—</td></tr>
+        <tr><td>PCIe 3.0</td><td>2010</td><td>1 ГБ/с/линию</td><td>—</td></tr>
+        <tr><td>PCIe 4.0</td><td>2017</td><td>2 ГБ/с/линию</td><td>Современные SSD, GPU</td></tr>
+        <tr><td><strong>PCIe 5.0</strong></td><td>2022</td><td>4 ГБ/с/линию</td><td>Топовые GPU и SSD</td></tr>
+        <tr><td>PCIe 6.0</td><td>2025</td><td>8 ГБ/с/линию</td><td>Серверы, в разработке для ПК</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>PCI Express подробнее</h2>
+    <p>PCIe — главная шина расширения современного ПК. Её ключевая особенность — <em>последовательная</em> передача данных по парным дифференциальным линиям. Каждая «линия» передаёт сигнал в обе стороны независимо. Чем больше линий — тем выше скорость:</p>
+
+    <ul>
+      <li><strong>×1</strong> — 1 линия (для звуковых карт, дешёвых M.2 SSD)</li>
+      <li><strong>×4</strong> — 4 линии (для NVMe SSD, RAID-контроллеров)</li>
+      <li><strong>×8</strong> — 8 линий</li>
+      <li><strong>×16</strong> — 16 линий (только для видеокарт)</li>
+    </ul>
+
+    <p>Видеокарта в режиме PCIe 5.0 ×16 имеет пропускную способность <strong>64 ГБ/с</strong> в каждую сторону — больше, чем DDR5-память!</p>
+
+    <p>Слоты на материнской плате обычно физически выглядят как ×16, но электрически могут работать в режиме ×8 или ×4 (это указано в спецификации платы). Также характерна особенность <em>bifurcation</em> — деление одного слота ×16 на два ×8 для нескольких устройств.</p>
+
+    <h2><span class="h-accent"></span>USB — универсальная последовательная шина</h2>
+    <p>Universal Serial Bus — самая распространённая шина в мире. С 1996 года прошла через 4 поколения и десятки скоростных режимов. Главный источник путаницы — маркировка USB меняли уже три раза.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Современное название</th><th>Скорость</th><th>Старое название</th><th>Цвет порта</th></tr></thead>
+      <tbody>
+        <tr><td>USB 2.0</td><td>480 Мбит/с</td><td>Hi-Speed</td><td>Чёрный</td></tr>
+        <tr><td>USB 5 Гбит/с</td><td>5 Гбит/с</td><td>USB 3.0 / 3.1 Gen 1 / 3.2 Gen 1</td><td>Синий</td></tr>
+        <tr><td>USB 10 Гбит/с</td><td>10 Гбит/с</td><td>USB 3.1 Gen 2 / 3.2 Gen 2</td><td>Бирюзовый / красный</td></tr>
+        <tr><td>USB 20 Гбит/с</td><td>20 Гбит/с</td><td>USB 3.2 Gen 2x2</td><td>—</td></tr>
+        <tr><td><strong>USB4 v1</strong></td><td>40 Гбит/с</td><td>—</td><td>USB-C</td></tr>
+        <tr><td><strong>USB4 v2.0</strong></td><td>80 Гбит/с</td><td>—</td><td>USB-C</td></tr>
+      </tbody>
+    </table>
+
+    <p>USB4 фактически использует тот же протокол и разъём, что Thunderbolt 3/4. Это конец долгой войны стандартов: один кабель USB-C может передавать данные, видео и питание (до 240 Вт по новому Power Delivery 3.1).</p>
+
+    <h2><span class="h-accent"></span>Thunderbolt</h2>
+    <p>Стандарт Intel и Apple. Реализован поверх PCIe и DisplayPort, поэтому даёт прямой доступ к этим интерфейсам через кабель.</p>
+    <table class="styled-table">
+      <thead><tr><th>Версия</th><th>Год</th><th>Скорость</th><th>Разъём</th></tr></thead>
+      <tbody>
+        <tr><td>Thunderbolt 3</td><td>2015</td><td>40 Гбит/с</td><td>USB-C</td></tr>
+        <tr><td>Thunderbolt 4</td><td>2020</td><td>40 Гбит/с</td><td>USB-C</td></tr>
+        <tr><td><strong>Thunderbolt 5</strong></td><td>2024</td><td>80 Гбит/с (до 120 Гбит/с в Bandwidth Boost)</td><td>USB-C</td></tr>
+      </tbody>
+    </table>
+
+    <p>Thunderbolt позволяет, например, подключить к ноутбуку внешний GPU (eGPU), доковую станцию с двумя 4K-мониторами или сверхбыстрый внешний NVMe SSD.</p>
+
+    <h2><span class="h-accent"></span>Современная шина SATA</h2>
+    <p>SATA III (Serial ATA, 6 Гбит/с / 600 МБ/с) — стандарт для подключения HDD и устаревших SSD. Используется с 2009 года, скорость не растёт уже 17 лет — для NVMe её недостаточно. Однако SATA остаётся актуальной для жёстких дисков (им столько и не нужно) и оптических приводов.</p>
+
+    <h2><span class="h-accent"></span>Видеоинтерфейсы</h2>
+    <table class="styled-table">
+      <thead><tr><th>Стандарт</th><th>Поколение</th><th>Макс. разрешение/частота</th></tr></thead>
+      <tbody>
+        <tr><td>HDMI 2.0</td><td>2013</td><td>4K @ 60 Гц</td></tr>
+        <tr><td>HDMI 2.1</td><td>2017</td><td>4K @ 120 Гц / 8K @ 60 Гц</td></tr>
+        <tr><td>HDMI 2.2</td><td>2025</td><td>4K @ 480 Гц / 16K @ 60 Гц</td></tr>
+        <tr><td>DisplayPort 1.4</td><td>2016</td><td>4K @ 120 Гц</td></tr>
+        <tr><td>DisplayPort 2.0/2.1</td><td>2019/22</td><td>4K @ 240 Гц / 8K @ 60 Гц</td></tr>
+        <tr><td><strong>DisplayPort 2.1b UHBR20</strong></td><td>2024</td><td>4K @ 480 Гц / 8K @ 240 Гц</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Сетевые шины и Wi-Fi</h2>
+    <ul>
+      <li><strong>Ethernet (RJ-45)</strong>: на платах сейчас 1 Гбит/с (стандарт), 2.5 Гбит/с (бюджетный сегмент), 5 / 10 Гбит/с (топ)</li>
+      <li><strong>Wi-Fi 6 (802.11ax, 2019)</strong> — до 9.6 Гбит/с теоретически</li>
+      <li><strong>Wi-Fi 6E (2021)</strong> — добавлена частота 6 ГГц, меньше помех</li>
+      <li><strong>Wi-Fi 7 (802.11be, 2024)</strong> — до 46 Гбит/с теоретически, MLO (Multi-Link Operation), низкие задержки для облачного гейминга</li>
+      <li><strong>Bluetooth 5.3 / 5.4 / 6.0</strong> — стандарт для периферии</li>
+    </ul>
+
+    <div class="info-box">
+      <div class="info-icon">📡</div>
+      <div class="info-text"><span class="info-title">Зачем PCIe 5.0</span>На потребительском уровне реальной нужды в PCIe 5.0 для GPU пока нет — даже RTX 5090 не насыщает шину PCIe 4.0 ×16. А вот для NVMe SSD уже актуально: PCIe 5.0 ×4 позволяет дисковым тестам показать 14+ ГБ/с. Но в реальных задачах разницы между Gen4 и Gen5 SSD почти нет — диски быстро упираются не в шину, а во внутренние ограничения NAND.</div>
+    </div>
+  </div>
+</div>

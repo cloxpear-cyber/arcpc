@@ -1,0 +1,100 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Компоненты</span> <span>›</span> <span>Блок питания</span></div>
+    <h1>Блок питания (PSU)</h1>
+    <p class="subtitle">«Сердце» системы. Преобразует переменное напряжение из розетки в постоянное для CPU, GPU и других компонентов. От его качества зависит стабильность и долговечность всего ПК.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Что делает блок питания</h2>
+    <p>Из розетки приходит <strong>переменный ток 220 В / 50 Гц</strong> (в России). Электроника ПК работает на постоянном токе разных напряжений: <em>+12 В</em> (CPU, GPU, вентиляторы), <em>+5 В</em> (USB, логика), <em>+3.3 В</em> (RAM, чипсет). Блок питания преобразует и стабилизирует все эти линии.</p>
+
+    <p>Внутри БП:</p>
+    <ol>
+      <li><strong>Входной фильтр</strong> подавляет помехи из сети</li>
+      <li><strong>Выпрямитель</strong> превращает переменный ток в постоянный (~310 В)</li>
+      <li><strong>PFC</strong> (Power Factor Correction) — выравнивает фазы тока и напряжения</li>
+      <li><strong>Высокочастотный преобразователь</strong> понижает напряжение до нужных уровней</li>
+      <li><strong>Стабилизация</strong> — регулировка выходных напряжений</li>
+      <li><strong>Защиты</strong>: OCP (по току), OVP (по напряжению), OPP (по мощности), SCP (от КЗ), OTP (от перегрева)</li>
+    </ol>
+
+    <h2><span class="h-accent"></span>Сертификация 80 PLUS</h2>
+    <p>Стандарт <em>80 PLUS</em> сертифицирует <strong>КПД</strong> блока питания — какая часть энергии из розетки доходит до компонентов, а какая теряется в виде тепла. Чем выше КПД, тем меньше счёт за электричество и тише работает БП (меньше нужно охлаждать).</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Сертификат</th><th>КПД при 20%</th><th>КПД при 50%</th><th>КПД при 100%</th><th>Цвет</th></tr></thead>
+      <tbody>
+        <tr><td>80 PLUS</td><td>80%</td><td>80%</td><td>80%</td><td>Белый</td></tr>
+        <tr><td>Bronze</td><td>82%</td><td>85%</td><td>82%</td><td>🟫</td></tr>
+        <tr><td>Silver</td><td>85%</td><td>88%</td><td>85%</td><td>⚪</td></tr>
+        <tr><td><strong>Gold</strong></td><td>87%</td><td>90%</td><td>87%</td><td>🟨</td></tr>
+        <tr><td>Platinum</td><td>90%</td><td>92%</td><td>89%</td><td>⬛</td></tr>
+        <tr><td>Titanium</td><td>92%</td><td>94%</td><td>90%</td><td>🟧</td></tr>
+      </tbody>
+    </table>
+
+    <p>Для домашнего ПК <strong>Gold</strong> — оптимум по соотношению цена/качество. Bronze можно брать только для бюджетных сборок, Platinum/Titanium имеет смысл для серверов и систем с большим энергопотреблением.</p>
+
+    <h2><span class="h-accent"></span>Стандарт ATX 3.0 / 3.1</h2>
+    <p>В 2022 году Intel выпустила обновлённый стандарт <strong>ATX 3.0</strong>, в 2024 — <strong>ATX 3.1</strong>. Главные отличия от старого ATX 2.4:</p>
+    <ul>
+      <li>Поддержка кратковременных пиковых нагрузок до <strong>200% номинала</strong> (до 100 мс) — критично для современных GPU с резкими бросками потребления</li>
+      <li>Новый разъём <strong>12VHPWR</strong> (12+4 контактов, до 600 Вт по одному кабелю) для питания GPU</li>
+      <li>В ATX 3.1 — улучшенная версия 12V-2x6 с защитой от плохой посадки</li>
+      <li>Более жёсткие требования к стабильности +12 В</li>
+    </ul>
+
+    <p>Для систем с <strong>RTX 4090, 5080, 5090</strong> блок питания ATX 3.0/3.1 практически обязателен. Старые БП могут работать, но переходник 8-pin × N → 12VHPWR — это лишняя точка отказа.</p>
+
+    <div class="info-box amber">
+      <div class="info-icon">🔥</div>
+      <div class="info-text"><span class="info-title">«Скандал 12VHPWR»</span>В конце 2022 года появились случаи плавления разъёма 12VHPWR на RTX 4090 при большой нагрузке. Причина — неполная посадка коннектора. В ATX 3.1 (12V-2x6) контакты сенсоров укоротили — если разъём не до конца вставлен, GPU не запустится. Для безопасности всегда вставляйте разъём до щелчка <em>прямо</em>, без изгиба.</div>
+    </div>
+
+    <h2><span class="h-accent"></span>Модульность</h2>
+    <table class="styled-table">
+      <thead><tr><th>Тип</th><th>Описание</th><th>Плюсы</th><th>Минусы</th></tr></thead>
+      <tbody>
+        <tr><td>Не модульный</td><td>Все кабели припаяны</td><td>Дешевле</td><td>Лишние кабели мешают, плохая сборка</td></tr>
+        <tr><td>Полу-модульный</td><td>ATX и EPS припаяны, остальные съёмные</td><td>Компромисс по цене</td><td>—</td></tr>
+        <tr><td><strong>Полностью модульный</strong></td><td>Все кабели съёмные</td><td>Идеальная сборка, только нужные кабели</td><td>Дороже на 1–2 тыс ₽</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Какая мощность нужна</h2>
+    <p>Считайте суммарное TDP всех компонентов (CPU + GPU + всё остальное ~80 Вт) и добавьте запас 30–40% — БП должен работать на 50–70% мощности для максимального КПД и срока службы.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Сборка</th><th>Пиковое потребление</th><th>Рекомендуемый БП</th></tr></thead>
+      <tbody>
+        <tr><td>Office: i3 + RTX 5050</td><td>~200 Вт</td><td>500–600 Вт</td></tr>
+        <tr><td>Универсал: Ryzen 5 + RTX 5060</td><td>~350 Вт</td><td>650–750 Вт</td></tr>
+        <tr><td>Игровая: Ryzen 7 + RTX 5070 Ti</td><td>~520 Вт</td><td>850 Вт</td></tr>
+        <tr><td>4K-игровая: Ryzen 7 + RTX 5080</td><td>~720 Вт</td><td>1000 Вт</td></tr>
+        <tr><td>Топ-сборка: Ryzen 9 + RTX 5090</td><td>~1000 Вт</td><td>1200–1300 Вт</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Каталог БП · DNS, апрель 2026</h2>
+    <table class="styled-table">
+      <thead><tr><th>Модель</th><th>Мощность</th><th>Сертификат</th><th>Тип</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>DeepCool PF600</td><td>600 Вт</td><td>80+ Bronze</td><td>Полу-модульный</td><td class="mono">4 999 ₽</td></tr>
+        <tr><td>Chieftec Photon</td><td>750 Вт</td><td>80+ Gold</td><td>ATX 3.0, 12VHPWR</td><td class="mono">6 999 ₽</td></tr>
+        <tr><td>be quiet! Pure Power 12 M</td><td>750 Вт</td><td>80+ Gold</td><td>Модульный</td><td class="mono">8 999 ₽</td></tr>
+        <tr><td>Corsair RM750e</td><td>750 Вт</td><td>80+ Gold</td><td>Полностью модульный</td><td class="mono">9 999 ₽</td></tr>
+        <tr><td>Corsair RM850x</td><td>850 Вт</td><td>80+ Gold</td><td>ATX 3.1, 12V-2x6</td><td class="mono">13 999 ₽</td></tr>
+        <tr><td>Corsair RM1000x</td><td>1000 Вт</td><td>80+ Gold</td><td>ATX 3.1, для RTX 5080</td><td class="mono">18 999 ₽</td></tr>
+        <tr><td>Seasonic Vertex GX-1200</td><td>1200 Вт</td><td>80+ Gold</td><td>ATX 3.1</td><td class="mono">23 999 ₽</td></tr>
+        <tr><td>Seasonic Prime TX-1300</td><td>1300 Вт</td><td>80+ Titanium</td><td>Для RTX 5090</td><td class="mono">32 999 ₽</td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Цены: DNS, апрель 2026 года.</div>
+
+    <div class="info-box green">
+      <div class="info-icon">💡</div>
+      <div class="info-text"><span class="info-title">На БП экономить нельзя</span>Дешёвые БП ноунейм-брендов (FSP, Aerocool без сертификата, безымянные) могут указать «800 Вт» а реально выдать 500 при просадке напряжения. Это убивает другие компоненты. Доверенные бренды на 2026: Corsair, Seasonic, be quiet!, EVGA, Chieftec, DeepCool, Cooler Master, Thermaltake (топовые серии). Хороший БП служит 10+ лет и переходит из ПК в ПК.</div>
+    </div>
+  </div>
+</div>

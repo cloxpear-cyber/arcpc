@@ -1,0 +1,163 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Углублённое</span> <span>›</span> <span>ISA: RISC/CISC</span></div>
+    <h1>Архитектура набора команд (ISA)</h1>
+    <p class="subtitle">ISA (Instruction Set Architecture) — «язык», на котором программы говорят с процессором. Определяет команды, регистры, способы адресации. Главные семейства — x86-64, ARM, RISC-V.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Что такое ISA</h2>
+    <p>Когда программист пишет на C++, компилятор переводит код в машинные команды конкретной архитектуры. Эти команды и есть ISA. На уровне ISA определяются:</p>
+    <ul>
+      <li>Набор команд (opcodes) — что процессор умеет делать</li>
+      <li>Регистры — сколько их и какие</li>
+      <li>Размеры данных — байт/слово/двойное слово/...</li>
+      <li>Способы адресации — как обращаться к памяти</li>
+      <li>Калибровка вызовов (calling convention) — как передавать параметры</li>
+    </ul>
+
+    <p>Программа, скомпилированная под x86-64, не запустится на ARM-процессоре, и наоборот — без эмуляции или Rosetta 2.</p>
+
+    <h2><span class="h-accent"></span>CISC vs RISC — историческое противостояние</h2>
+
+    <h3>CISC — Complex Instruction Set Computer</h3>
+    <p>Идея 1960–70-х: дать процессору много мощных команд высокого уровня, чтобы экономить память (которая была дорогой). Команды могут быть сложными, разной длины, с богатыми способами адресации.</p>
+    <ul>
+      <li>Сотни команд</li>
+      <li>Команды переменной длины (1–15 байт у x86)</li>
+      <li>Прямое обращение к памяти из арифметики (<code>ADD [eax], ebx</code>)</li>
+      <li>Микропрограммное декодирование</li>
+    </ul>
+
+    <h3>RISC — Reduced Instruction Set Computer</h3>
+    <p>Идея 1980-х (Дэвид Паттерсон, Джон Хеннесси): немного простых команд фиксированной длины — это быстрее декодируется, лучше конвейеризуется. Все обращения к памяти — только через LOAD/STORE.</p>
+    <ul>
+      <li>Десятки команд</li>
+      <li>Фиксированная длина (4 байта у ARM/RISC-V)</li>
+      <li>Load-Store архитектура</li>
+      <li>Жёсткое декодирование (быстрее)</li>
+      <li>Много регистров (16–32)</li>
+    </ul>
+
+    <table class="styled-table">
+      <thead><tr><th>Параметр</th><th>CISC (x86)</th><th>RISC (ARM, RISC-V)</th></tr></thead>
+      <tbody>
+        <tr><td>Команд</td><td>1000+</td><td>~50–200</td></tr>
+        <tr><td>Длина команды</td><td>1–15 байт</td><td>2 или 4 байта</td></tr>
+        <tr><td>Регистров</td><td>16 (x86-64)</td><td>16–32</td></tr>
+        <tr><td>Доступ к памяти</td><td>Любая команда</td><td>Только LOAD/STORE</td></tr>
+        <tr><td>Декодирование</td><td>Сложное (микрокод)</td><td>Простое (hardwired)</td></tr>
+        <tr><td>Энергоэффективность</td><td>Ниже</td><td>Выше</td></tr>
+        <tr><td>Производительность</td><td>Очень высокая</td><td>Догоняет (Apple M-series)</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Современный гибрид</h2>
+    <p>Сегодня деление CISC/RISC во многом стёрлось. Современные x86-CPU (Intel, AMD) <strong>внутри переводят сложные x86-команды в простые RISC-микрооперации</strong> и далее работают с ними как RISC-процессоры. Декодер выполняет CISC→RISC-трансляцию.</p>
+
+    <p>Снаружи x86 — CISC, изнутри — RISC. С другой стороны, ARM добавил много команд (например, NEON SIMD), и его уже не назовёшь «строго сокращённым». Принципиально разница теперь только в формате машинного кода.</p>
+
+    <h2><span class="h-accent"></span>x86-64 — стандарт ПК</h2>
+    <p>Эволюция x86 началась с Intel 8086 (1978) — 16-битного процессора. Дальше:</p>
+    <ul>
+      <li><strong>x86 (8086, 80286, 80386)</strong> — 16-битный → 32-битный (1985)</li>
+      <li><strong>IA-32</strong> — 32-битное расширение (Intel 80386, 1985)</li>
+      <li><strong>x86-64 / AMD64</strong> — 64-битное расширение, разработанное AMD (Athlon 64, 2003). Intel сначала противилась, но в итоге приняла</li>
+    </ul>
+
+    <p>Современный x86-64 имеет:</p>
+    <ul>
+      <li>16 регистров общего назначения по 64 бита: <code>RAX, RBX, RCX, RDX, RSI, RDI, RBP, RSP, R8–R15</code></li>
+      <li>16 SSE/AVX-регистров по 128/256/512 бит для SIMD</li>
+      <li>Виртуальная память до 256 ТБ (48-битные адреса)</li>
+      <li>Расширения: SSE, SSE2, AVX, AVX2, AVX-512, AMX (Intel), VNNI (для ИИ)</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>ARM — мобильный король</h2>
+    <p>ARM создан в 1985 в Великобритании компанией Acorn (Acorn RISC Machine). Сегодня ARM Holdings (принадлежит SoftBank) лицензирует архитектуру множеству производителей: Apple, Qualcomm, Samsung, MediaTek, Amazon, NVIDIA.</p>
+
+    <p>Эволюция:</p>
+    <ul>
+      <li><strong>ARMv7</strong> — 32-битный, доминировал на мобильных до ~2015</li>
+      <li><strong>ARMv8 / AArch64</strong> — 64-битный (с iPhone 5s, 2013)</li>
+      <li><strong>ARMv9</strong> — 64-битный с акцентом на безопасность и SIMD (с 2021)</li>
+    </ul>
+
+    <p>На ARM работают:</p>
+    <ul>
+      <li>99% смартфонов и планшетов</li>
+      <li>Apple Mac (с M1, 2020)</li>
+      <li>Многие серверы (AWS Graviton, Ampere Altra)</li>
+      <li>Все основные суперкомпьютеры (Fugaku — на ARM)</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>RISC-V — открытая архитектура</h2>
+    <p>RISC-V (читается «риск-файв») — открытая бесплатная ISA, разработана в Беркли в 2010. В отличие от x86 и ARM, не требует лицензионных отчислений. Любой может сделать процессор RISC-V.</p>
+
+    <p>Сейчас (2026) RISC-V активно растёт в Китае, Индии и России — как замена ARM в условиях санкций. Главные производители: SiFive, Alibaba (T-Head), Andes, российская «Байкал». Уже есть полноценные ноутбуки и платы разработчика на RISC-V.</p>
+
+    <h2><span class="h-accent"></span>Сравнение пример-команды</h2>
+    <p>Сложить два числа из памяти и записать обратно — на разных архитектурах:</p>
+
+    <h3>x86-64 (CISC)</h3>
+    <div class="code-block">
+<span class="keyword">mov</span> <span class="register">rax</span>, [<span class="register">rsi</span>]      <span class="comment">; загрузить из памяти</span>
+<span class="keyword">add</span> <span class="register">rax</span>, [<span class="register">rdi</span>]      <span class="comment">; добавить из памяти прямо в регистр (CISC)</span>
+<span class="keyword">mov</span> [<span class="register">rdx</span>], <span class="register">rax</span>      <span class="comment">; сохранить</span>
+    </div>
+
+    <h3>ARM (RISC)</h3>
+    <div class="code-block">
+<span class="keyword">ldr</span> <span class="register">x0</span>, [<span class="register">x1</span>]        <span class="comment">; загрузить из памяти</span>
+<span class="keyword">ldr</span> <span class="register">x2</span>, [<span class="register">x3</span>]        <span class="comment">; загрузить из памяти</span>
+<span class="keyword">add</span> <span class="register">x0</span>, <span class="register">x0</span>, <span class="register">x2</span>      <span class="comment">; сложить регистры</span>
+<span class="keyword">str</span> <span class="register">x0</span>, [<span class="register">x4</span>]        <span class="comment">; сохранить</span>
+    </div>
+
+    <p>В RISC потребовалось 4 команды вместо 3, но каждая — простая, фиксированной длины, легко конвейеризуется. На длинных программах разница нивелируется.</p>
+
+    <h2><span class="h-accent"></span>Способы адресации</h2>
+    <p>Как команда указывает, где брать операнды:</p>
+    <table class="styled-table">
+      <thead><tr><th>Тип</th><th>Пример</th><th>Описание</th></tr></thead>
+      <tbody>
+        <tr><td>Регистровая</td><td><code>ADD rax, rbx</code></td><td>Операнд в регистре</td></tr>
+        <tr><td>Непосредственная</td><td><code>MOV rax, 42</code></td><td>Константа в команде</td></tr>
+        <tr><td>Прямая</td><td><code>MOV rax, [0x1000]</code></td><td>Адрес в команде</td></tr>
+        <tr><td>Косвенная</td><td><code>MOV rax, [rbx]</code></td><td>Адрес в регистре</td></tr>
+        <tr><td>Индексная</td><td><code>MOV rax, [rbx + 8]</code></td><td>Адрес = регистр + смещение</td></tr>
+        <tr><td>Масштабированная</td><td><code>MOV rax, [rbx + rcx*4]</code></td><td>Для массивов: база + индекс×размер</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Битовый кодирование команды</h2>
+    <p>Машинный код — это последовательность байтов. Каждая команда состоит из полей:</p>
+    <ul>
+      <li><strong>Opcode</strong> — код операции (что делать)</li>
+      <li><strong>Mod R/M</strong> (x86) — кто операнды (регистры или память)</li>
+      <li><strong>SIB</strong> (x86) — расширение для адресации с масштабом</li>
+      <li><strong>Displacement</strong> — смещение</li>
+      <li><strong>Immediate</strong> — константа</li>
+    </ul>
+
+    <p>В RISC-V команда занимает <strong>ровно 4 байта</strong>:</p>
+    <div class="code-block">
+<span class="comment">// Команда ADD x3, x1, x2  (x3 = x1 + x2)</span>
+<span class="comment">//        funct7 | rs2  | rs1  | funct3 | rd   | opcode</span>
+<span class="comment">//        0000000 |00010 |00001 | 000    |00011 | 0110011</span>
+<span class="number">0x002081B3</span>
+    </div>
+
+    <h2><span class="h-accent"></span>Что выбрать для проекта</h2>
+    <ul>
+      <li><strong>x86-64</strong> — для совместимости со всем софтом, ПК, серверы</li>
+      <li><strong>ARM</strong> — мобильные, ноутбуки, Apple Mac, экономичные серверы</li>
+      <li><strong>RISC-V</strong> — встраиваемые системы, образование, исследования, импортозамещение</li>
+    </ul>
+
+    <div class="info-box">
+      <div class="info-icon">🌐</div>
+      <div class="info-text"><span class="info-title">Куда движется индустрия</span>В 2026 году x86 всё ещё доминирует на ПК и серверах, но ARM активно растёт (Apple, AWS Graviton, Microsoft Surface). RISC-V — пока ниша, но в Китае его принимают как стратегическое направление: под санкциями США местные компании активно переходят на открытую архитектуру. Возможно, через 10 лет рынок станет триполярным.</div>
+    </div>
+  </div>
+</div>

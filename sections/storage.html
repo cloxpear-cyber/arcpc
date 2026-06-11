@@ -1,0 +1,119 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Компоненты</span> <span>›</span> <span>Накопители</span></div>
+    <h1>Накопители (HDD / SSD / NVMe)</h1>
+    <p class="subtitle">Долговременная память компьютера. Хранит ОС, программы и файлы между включениями. От механических дисков 1956 года до молниеносных NVMe Gen5 — путь длиной в 70 лет.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Три типа накопителей</h2>
+    <table class="styled-table">
+      <thead><tr><th>Тип</th><th>Технология</th><th>Скорость чтения</th><th>Задержка</th><th>Цена ₽/ГБ</th></tr></thead>
+      <tbody>
+        <tr><td>HDD</td><td>Магнитные пластины</td><td>100–250 МБ/с</td><td>5–10 мс</td><td>~3 ₽</td></tr>
+        <tr><td>SATA SSD</td><td>NAND-флэш</td><td>~550 МБ/с</td><td>~50 мкс</td><td>~9 ₽</td></tr>
+        <tr><td>NVMe Gen3</td><td>NAND по PCIe 3.0</td><td>~3500 МБ/с</td><td>~30 мкс</td><td>~9 ₽</td></tr>
+        <tr><td>NVMe Gen4</td><td>NAND по PCIe 4.0</td><td>~7000 МБ/с</td><td>~20 мкс</td><td>~12 ₽</td></tr>
+        <tr><td><strong>NVMe Gen5</strong></td><td>NAND по PCIe 5.0</td><td>~14500 МБ/с</td><td>~15 мкс</td><td>~16 ₽</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>HDD — жёсткий диск</h2>
+    <p>Изобретён в IBM в 1956 году (модель IBM 350, ёмкость 3.75 МБ, размер с холодильник). Принцип работы за 70 лет почти не изменился: <strong>магнитные пластины</strong> вращаются со скоростью 5400 или 7200 об/мин, а <strong>головки чтения-записи</strong> на конце <em>actuator arm</em> летают над ними на расстоянии нескольких нанометров и считывают/записывают намагниченные участки.</p>
+
+    <p>Особенности HDD:</p>
+    <ul>
+      <li>Очень дёшев в пересчёте на терабайт — основной выбор для архивов</li>
+      <li>Огромные объёмы (24 ТБ в одном диске на 2026 год)</li>
+      <li>Механические части → шумит, греется, боится вибрации и падений</li>
+      <li>Медленный — ОС на HDD грузится ~1 минуту против 5 секунд на SSD</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>SSD — твердотельный накопитель</h2>
+    <p>Хранит данные в микросхемах <strong>NAND-флэш-памяти</strong> — никаких движущихся частей. Каждая ячейка — это полевой транзистор с «плавающим затвором», на котором удерживается заряд (биты).</p>
+
+    <h3>Типы NAND-памяти</h3>
+    <table class="styled-table">
+      <thead><tr><th>Тип</th><th>Бит на ячейку</th><th>Циклов записи</th><th>Скорость</th><th>Применение</th></tr></thead>
+      <tbody>
+        <tr><td>SLC</td><td>1</td><td>~100 000</td><td>Очень высокая</td><td>Серверный, дорогой</td></tr>
+        <tr><td>MLC</td><td>2</td><td>~10 000</td><td>Высокая</td><td>Премиум (устарел)</td></tr>
+        <tr><td>TLC</td><td>3</td><td>~3 000</td><td>Средняя</td><td>Стандарт большинства SSD</td></tr>
+        <tr><td>QLC</td><td>4</td><td>~1 000</td><td>Ниже среднего</td><td>Бюджетные, ёмкостные</td></tr>
+        <tr><td>PLC</td><td>5</td><td>~150–300</td><td>Низкая</td><td>В разработке</td></tr>
+      </tbody>
+    </table>
+
+    <p>Для домашнего ПК TLC — золотая середина. QLC выглядит привлекательно по цене, но имеет меньший ресурс и проседает в скорости после исчерпания SLC-кэша.</p>
+
+    <h3>3D NAND</h3>
+    <p>Современные NAND — не плоские, а трёхмерные: ячейки расположены в несколько сотен слоёв (на 2026 год — 232 слоя у Micron и 321 слой у Samsung). Это резко повышает ёмкость без уменьшения техпроцесса. Один кристалл NAND сегодня вмещает 1 ТБ.</p>
+
+    <h2><span class="h-accent"></span>SATA против NVMe</h2>
+    <p><strong>SATA SSD</strong> — самые ранние SSD, использовали тот же интерфейс, что и HDD. Скорость ограничена шиной SATA III (6 Гбит/с ≈ 600 МБ/с). Уперлись в потолок ещё в 2012 году.</p>
+
+    <p><strong>NVMe SSD</strong> — современный стандарт. Использует протокол NVMe (Non-Volatile Memory Express) поверх шины PCIe — той же, что для видеокарт. Поэтому скорость растёт вместе с поколениями PCIe.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>PCIe</th><th>Год</th><th>Линий ×4</th><th>Макс. скорость SSD</th></tr></thead>
+      <tbody>
+        <tr><td>PCIe 3.0</td><td>2010</td><td>4 ГБ/с</td><td>~3500 МБ/с</td></tr>
+        <tr><td>PCIe 4.0</td><td>2017</td><td>8 ГБ/с</td><td>~7400 МБ/с</td></tr>
+        <tr><td><strong>PCIe 5.0</strong></td><td>2022</td><td>16 ГБ/с</td><td>~14500 МБ/с</td></tr>
+        <tr><td>PCIe 6.0</td><td>2025</td><td>32 ГБ/с</td><td>~28000 МБ/с (в разработке)</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>M.2 — форм-фактор</h2>
+    <p>M.2 — это компактный слот на материнской плате для SSD (длина 22–110 мм, ширина 22 мм). Маркировка «2280» = 22 мм ширина × 80 мм длина — стандарт большинства потребительских NVMe.</p>
+
+    <p>Один и тот же физический слот M.2 может работать в двух режимах:</p>
+    <ul>
+      <li><strong>SATA M.2</strong> — обычный SATA-протокол, скорость ~550 МБ/с</li>
+      <li><strong>NVMe M.2</strong> — PCIe + NVMe, скорость 3.5–14 ГБ/с</li>
+    </ul>
+    <p>При покупке убедитесь, что плата поддерживает нужный режим (это указано в спецификации платы).</p>
+
+    <h2><span class="h-accent"></span>Контроллер и DRAM-кэш</h2>
+    <p>Внутри SSD кроме NAND-памяти есть:</p>
+    <ul>
+      <li><strong>Контроллер</strong> — мини-процессор, управляющий чтением/записью, износом ячеек, SLC-кэшем, шифрованием. Производители: Phison, Silicon Motion, Samsung, Innogrit, Marvell.</li>
+      <li><strong>DRAM-буфер</strong> — отдельная микросхема DRAM (часто 1 ГБ на 1 ТБ ёмкости), хранит таблицу адресов (FTL — Flash Translation Layer) и кэширует записи.</li>
+    </ul>
+
+    <p>SSD <strong>без DRAM</strong> (DRAM-less) дешевле, но медленнее на случайных операциях. Чтобы это компенсировать, NVMe 1.4+ ввёл функцию <em>HMB (Host Memory Buffer)</em> — SSD использует часть системной RAM как кэш.</p>
+
+    <h2><span class="h-accent"></span>Каталог накопителей · DNS, апрель 2026</h2>
+    <table class="styled-table">
+      <thead><tr><th>Модель</th><th>Объём</th><th>Тип</th><th>Скорость чт./зап.</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Seagate Barracuda</td><td>2 ТБ HDD</td><td>SATA HDD 7200 об/мин</td><td>190 / 190 МБ/с</td><td class="mono">5 499 ₽</td></tr>
+        <tr><td>Toshiba MG09 (Enterprise)</td><td>18 ТБ HDD</td><td>SATA HDD 7200 об/мин, гелий</td><td>270 / 270 МБ/с</td><td class="mono">39 999 ₽</td></tr>
+        <tr><td>Kingston NV3</td><td>500 ГБ</td><td>NVMe Gen4, TLC, без DRAM</td><td>5000 / 3000 МБ/с</td><td class="mono">3 999 ₽</td></tr>
+        <tr><td>Samsung 980 EVO</td><td>1 ТБ</td><td>NVMe Gen4, TLC</td><td>5000 / 4000 МБ/с</td><td class="mono">7 499 ₽</td></tr>
+        <tr><td>WD Black SN770</td><td>1 ТБ</td><td>NVMe Gen4, TLC, без DRAM</td><td>5150 / 4900 МБ/с</td><td class="mono">8 999 ₽</td></tr>
+        <tr><td>Samsung 990 PRO</td><td>1 ТБ</td><td>NVMe Gen4, TLC, DRAM</td><td>7450 / 6900 МБ/с</td><td class="mono">11 999 ₽</td></tr>
+        <tr><td>WD Black SN850X</td><td>2 ТБ</td><td>NVMe Gen4, TLC, DRAM</td><td>7300 / 6600 МБ/с</td><td class="mono">17 999 ₽</td></tr>
+        <tr><td>Samsung 990 PRO</td><td>2 ТБ</td><td>NVMe Gen4, TLC, DRAM</td><td>7450 / 6900 МБ/с</td><td class="mono">21 999 ₽</td></tr>
+        <tr><td>Crucial T705</td><td>2 ТБ</td><td>NVMe Gen5, TLC, DRAM</td><td>14500 / 12700 МБ/с</td><td class="mono">28 999 ₽</td></tr>
+        <tr><td>Samsung 9100 PRO</td><td>4 ТБ</td><td>NVMe Gen5, TLC, DRAM</td><td>14800 / 13400 МБ/с</td><td class="mono">49 999 ₽</td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Цены: DNS, апрель 2026 года.</div>
+
+    <h2><span class="h-accent"></span>Сколько места нужно</h2>
+    <ul>
+      <li><strong>500 ГБ</strong> — минимум для ОС + пара игр</li>
+      <li><strong>1 ТБ</strong> — комфортный минимум на 2026 год</li>
+      <li><strong>2 ТБ</strong> — оптимум для геймера (одна игра AAA сегодня — 100–200 ГБ)</li>
+      <li><strong>4 ТБ</strong> — для контентмейкера, видеомонтажа, локального ИИ</li>
+    </ul>
+
+    <p>Для бюджета: <strong>1 ТБ NVMe</strong> для ОС и активных задач + <strong>2-4 ТБ HDD</strong> для архивов, бэкапов, фильмов — золотая комбинация.</p>
+
+    <div class="info-box amber">
+      <div class="info-icon">⚠️</div>
+      <div class="info-text"><span class="info-title">Гонка скоростей — миф?</span>NVMe Gen5 показывает 14 ГБ/с в синтетических тестах, но в реальной жизни разница с Gen4 минимальна — игры грузятся на 1–2 секунды быстрее. Зато Gen5 SSD заметно греются (нужен радиатор) и стоят в 2 раза дороже. Для дома хватит хорошего Gen4-накопителя с DRAM.</div>
+    </div>
+  </div>
+</div>

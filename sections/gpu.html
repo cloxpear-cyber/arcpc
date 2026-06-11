@@ -1,0 +1,115 @@
+<div class="section">
+  <div class="content-header">
+    <div class="breadcrumb"><a onclick="route('welcome')" style="cursor:pointer">Главная</a> <span>›</span> <span>Компоненты</span> <span>›</span> <span>Видеокарта</span></div>
+    <h1>Видеокарта (GPU)</h1>
+    <p class="subtitle">Графический процессор — параллельный вычислитель с тысячами простых ядер. Изначально — для рендеринга 3D-графики, сегодня — для игр, ИИ, видеомонтажа, вычислений и крипты.</p>
+  </div>
+
+  <div class="content-body">
+    <h2><span class="h-accent"></span>Чем GPU отличается от CPU</h2>
+    <p>CPU — это <em>универсальный</em> процессор с небольшим числом мощных ядер (4–32), оптимизированных под последовательное выполнение сложных команд. GPU — <em>специализированный</em> процессор с тысячами простых ядер (1024–21760), оптимизированных под параллельную обработку одного и того же типа данных.</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Параметр</th><th>CPU</th><th>GPU</th></tr></thead>
+      <tbody>
+        <tr><td>Кол-во ядер</td><td>4–32</td><td>1024–21760</td></tr>
+        <tr><td>Сложность ядра</td><td>Очень высокая</td><td>Простое</td></tr>
+        <tr><td>Латентность</td><td>Низкая (мс на задачу)</td><td>Высокая, но огромный throughput</td></tr>
+        <tr><td>Идеален для</td><td>Управление, ветвления, ОС</td><td>Параллельные вычисления</td></tr>
+        <tr><td>Пример задачи</td><td>Word, браузер, компилятор</td><td>3D-рендер, ИИ, видео</td></tr>
+        <tr><td>Память</td><td>RAM (DDR5, ~67 ГБ/с)</td><td>VRAM (GDDR7, ~1 ТБ/с)</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>Из чего состоит GPU</h2>
+    <ul>
+      <li><strong>CUDA-ядра</strong> (NVIDIA) / <strong>Stream Processors</strong> (AMD) — основные вычислители, выполняют шейдеры, обработку вершин, пикселей</li>
+      <li><strong>RT-ядра</strong> — ускорители трассировки лучей (с RTX 20-серии, 2018)</li>
+      <li><strong>Tensor-ядра</strong> — матричные ускорители для ИИ и DLSS (с RTX 20)</li>
+      <li><strong>ROP</strong> (Render Output Units) — финальная отрисовка пикселей в кадровый буфер</li>
+      <li><strong>TMU</strong> (Texture Mapping Units) — наложение текстур</li>
+      <li><strong>VRAM</strong> — выделенная видеопамять (GDDR6/GDDR7/HBM)</li>
+      <li><strong>Контроллер памяти</strong> — широкая шина 128–512 бит к VRAM</li>
+      <li><strong>Видеовыходы</strong> — DisplayPort 2.1, HDMI 2.1</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>Архитектура NVIDIA Blackwell (RTX 50, 2025)</h2>
+    <p>Blackwell — текущее поколение GPU NVIDIA на момент 2026 года. Назван в честь американского математика Дэвида Блэквелла (1919–2010). Производится по техпроцессу TSMC 4NP. Главные нововведения:</p>
+    <ul>
+      <li><strong>DLSS 4</strong> с генерацией нескольких промежуточных кадров (Multi Frame Generation)</li>
+      <li><strong>RT-ядра 4-го поколения</strong> — в 2 раза быстрее предыдущих</li>
+      <li><strong>Tensor-ядра 5-го поколения</strong> с поддержкой FP4</li>
+      <li><strong>GDDR7</strong> — новая видеопамять до 30 Гбит/с на пин</li>
+      <li><strong>PCIe 5.0</strong></li>
+      <li><strong>DisplayPort 2.1b UHBR20</strong> — поддержка 8K / 240 Гц</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>Линейка RTX 50 — характеристики</h2>
+    <table class="styled-table">
+      <thead><tr><th>Модель</th><th>CUDA</th><th>VRAM</th><th>TGP</th><th>Назначение</th></tr></thead>
+      <tbody>
+        <tr><td>RTX 5050</td><td>2560</td><td>8 ГБ GDDR7</td><td>130 Вт</td><td>FullHD, бюджет</td></tr>
+        <tr><td>RTX 5060</td><td>3840</td><td>8 ГБ GDDR7</td><td>145 Вт</td><td>FullHD–1440p</td></tr>
+        <tr><td>RTX 5060 Ti</td><td>4608</td><td>16 ГБ GDDR7</td><td>180 Вт</td><td>1440p Ultra</td></tr>
+        <tr><td>RTX 5070</td><td>6144</td><td>12 ГБ GDDR7</td><td>250 Вт</td><td>1440p Ultra RT</td></tr>
+        <tr><td>RTX 5070 Ti</td><td>8960</td><td>16 ГБ GDDR7</td><td>300 Вт</td><td>1440p–4K</td></tr>
+        <tr><td>RTX 5080</td><td>10752</td><td>16 ГБ GDDR7</td><td>360 Вт</td><td>4K Ultra RT</td></tr>
+        <tr><td><strong>RTX 5090</strong></td><td>21760</td><td>32 ГБ GDDR7</td><td>575 Вт</td><td>4K/8K, ИИ</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span class="h-accent"></span>AMD RDNA 4 (Radeon RX 9000)</h2>
+    <p>RDNA 4 — текущая архитектура AMD (с 2025). RX 9070 XT стал главным конкурентом RTX 5070 Ti. Ключевые особенности:</p>
+    <ul>
+      <li>Существенно улучшенная производительность в трассировке лучей (вдвое быстрее RDNA 3)</li>
+      <li><strong>FSR 4</strong> — апскейлинг с использованием ИИ (аналог DLSS)</li>
+      <li>Большой объём VRAM в среднем сегменте: 16 ГБ у RX 9070 XT против 12 ГБ у RTX 5070</li>
+      <li>Энергоэффективность ниже NVIDIA, но цена обычно лучше</li>
+    </ul>
+
+    <h2><span class="h-accent"></span>Трассировка лучей (Ray Tracing)</h2>
+    <p>Технология рендеринга, при которой освещение, отражения и тени рассчитываются физически корректно — путём симуляции трассировки лучей света от источника. Даёт фотореалистичную графику, но требует огромных вычислений.</p>
+
+    <p>До 2018 года RT в реальном времени считался невозможным. Прорыв сделала NVIDIA в RTX 20-серии, добавив специальные RT-ядра, физически ускоряющие проверку пересечения луча с геометрией. В 2026 году все основные движки (Unreal Engine 5, Frostbite, Cryengine) поддерживают RT, а RTX 5090 рендерит 4K с полной трассировкой при 100+ FPS.</p>
+
+    <h2><span class="h-accent"></span>DLSS 4 — масштабирование с ИИ</h2>
+    <p><strong>DLSS</strong> (Deep Learning Super Sampling) — технология NVIDIA, использующая нейросеть для увеличения изображения с низкого разрешения до высокого. Игра рендерится, например, в 1440p, а нейросеть на Tensor-ядрах в реальном времени достраивает до 4K. Качество — почти как нативное 4K, FPS — намного выше.</p>
+
+    <p>В DLSS 4 (2025) добавилась <strong>Multi Frame Generation</strong>: GPU генерирует не только реальные кадры, но и до трёх промежуточных кадров для каждого реального. То есть из 60 настоящих FPS получаем 240 экранных. Аналог у AMD — FSR 4, у Intel — XeSS.</p>
+
+    <h2><span class="h-accent"></span>Каталог GPU · DNS, апрель 2026</h2>
+    <table class="styled-table">
+      <thead><tr><th>Модель</th><th>VRAM</th><th>TGP</th><th>Разрешение</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>NVIDIA RTX 5050</td><td>8 ГБ GDDR7</td><td>130 Вт</td><td>FullHD</td><td class="mono">28 999 ₽</td></tr>
+        <tr><td>AMD Radeon RX 7600</td><td>8 ГБ GDDR6</td><td>165 Вт</td><td>FullHD</td><td class="mono">31 999 ₽</td></tr>
+        <tr><td>NVIDIA RTX 5060</td><td>8 ГБ GDDR7</td><td>145 Вт</td><td>FullHD–1440p</td><td class="mono">38 999 ₽</td></tr>
+        <tr><td>AMD RX 9060 XT 16ГБ</td><td>16 ГБ GDDR6</td><td>190 Вт</td><td>1440p</td><td class="mono">49 999 ₽</td></tr>
+        <tr><td>NVIDIA RTX 5060 Ti 16ГБ</td><td>16 ГБ GDDR7</td><td>180 Вт</td><td>1440p Ultra</td><td class="mono">54 999 ₽</td></tr>
+        <tr><td>NVIDIA RTX 5070</td><td>12 ГБ GDDR7</td><td>250 Вт</td><td>1440p Ultra RT</td><td class="mono">79 999 ₽</td></tr>
+        <tr><td>AMD Radeon RX 9070 XT</td><td>16 ГБ GDDR6</td><td>304 Вт</td><td>1440p–4K</td><td class="mono">94 999 ₽</td></tr>
+        <tr><td>NVIDIA RTX 5070 Ti</td><td>16 ГБ GDDR7</td><td>300 Вт</td><td>1440p–4K</td><td class="mono">119 999 ₽</td></tr>
+        <tr><td>NVIDIA RTX 5080</td><td>16 ГБ GDDR7</td><td>360 Вт</td><td>4K Ultra RT</td><td class="mono">159 999 ₽</td></tr>
+        <tr><td><strong>NVIDIA RTX 5090</strong></td><td>32 ГБ GDDR7</td><td>575 Вт</td><td>4K/8K</td><td class="mono">299 999 ₽</td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Цены: DNS, апрель 2026 года. Цены на топ-сегмент GPU в России традиционно выше MSRP из-за курса и логистики.</div>
+
+    <h2><span class="h-accent"></span>Что выбрать (2026)</h2>
+    <table class="styled-table">
+      <thead><tr><th>Сценарий</th><th>Бюджет</th><th>Оптимум</th><th>Топ</th></tr></thead>
+      <tbody>
+        <tr><td>FullHD-игры</td><td>RTX 5050</td><td>RTX 5060</td><td>RTX 5060 Ti</td></tr>
+        <tr><td>1440p-игры</td><td>RTX 5060 Ti 16ГБ</td><td>RX 9070 XT</td><td>RTX 5070 Ti</td></tr>
+        <tr><td>4K-игры</td><td>RTX 5070 Ti</td><td>RTX 5080</td><td>RTX 5090</td></tr>
+        <tr><td>Локальный ИИ</td><td>RTX 5060 Ti 16ГБ</td><td>RTX 5080</td><td>RTX 5090 (32 ГБ!)</td></tr>
+        <tr><td>Видеомонтаж 4K</td><td>RTX 5060 Ti</td><td>RTX 5070 Ti</td><td>RTX 5090</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box pink">
+      <div class="info-icon">💡</div>
+      <div class="info-text"><span class="info-title">Важное про VRAM</span>В 2026 году многие AAA-игры в 4K с RT занимают 12–14 ГБ VRAM. RTX 5070 с её 12 ГБ может оказаться впритык — это спорное решение NVIDIA. RX 9070 XT и RTX 5070 Ti с 16 ГБ — намного безопаснее на будущее. Для локальных LLM (Llama 70B) минимум 24 ГБ, лучше 32 ГБ — поэтому RTX 5090 так востребована в ИИ-сегменте.</div>
+    </div>
+  </div>
+</div>
